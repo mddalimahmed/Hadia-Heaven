@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadia Heaven | Islamic Product</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5f23;
+            --secondary-color: #2d8a3d;
+            --accent-color: #f8f1c5;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .search-result-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions a {
+            color: var(--text-color);
+            margin-left: 15px;
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .user-actions a i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        nav {
+            background-color: var(--primary-color);
+            padding: 10px 0;
+        }
+        
+        .main-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .main-menu li {
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .main-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: block;
+        }
+        
+        .main-menu a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .main-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .main-menu a:hover::after {
+            width: 80%;
+        }
+        
+        /* Slider Styles */
+        .slider {
+            margin: 20px 0 40px;
+        }
+        
+        .slide {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px;
+        }
+        
+        .slide-content h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .slide-content p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .slick-dots {
+            bottom: 20px;
+        }
+        
+        .slick-dots li button:before {
+            color: white;
+            font-size: 12px;
+        }
+        
+        .slick-prev, .slick-next {
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .slick-prev {
+            left: 15px;
+        }
+        
+        .slick-next {
+            right: 15px;
+        }
+        
+        .slick-prev:before, .slick-next:before {
+            font-size: 40px;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Product Modal */
+        .product-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .product-modal-content {
+            background-color: var(--white);
+            margin: 2% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            animation: modalopen 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-modal-close {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1;
+        }
+        
+        .product-modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .product-modal-body {
+                flex-direction: row;
+            }
+        }
+        
+        .product-modal-image {
+            flex: 1;
+        }
+        
+        .product-modal-image img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .product-modal-details {
+            flex: 1;
+        }
+        
+        .product-modal-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .product-modal-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-modal-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-modal-features {
+            margin-bottom: 20px;
+        }
+        
+        .product-modal-features ul {
+            padding-left: 20px;
+        }
+        
+        .product-modal-features li {
+            margin-bottom: 8px;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+        }
+        
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .admin-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--white);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+            }
+            
+            .search-bar {
+                margin: 15px 0;
+                max-width: 100%;
+            }
+            
+            .main-menu li {
+                margin: 5px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .slide {
+                height: 300px;
+            }
+            
+            .slide-content h2 {
+                font-size: 22px;
+            }
+            
+            .product-modal-body {
+                flex-direction: column;
+            }
+        }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.3s, fadeOut 0.3s 2.7s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalopen 0.4s;
+        }
+        
+        .modal .close {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal .close:hover {
+            color: #000;
+        }
+        
+        @keyframes modalopen {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cart Item Styles */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .remove-item {
+            cursor: pointer;
+            font-size: 20px;
+            color: #999;
+            padding: 5px 10px;
+        }
+        
+        .remove-item:hover {
+            color: #ff0000;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+        }
+        
+        .form-footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="top-header">
+                <div class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTVmMjMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA�InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMkwydCAxMGgxMHYxMnoiPjwvcGF0aD48cGF0aCBkPSJNMTIgMmwxMCA4aDEwdjEyeiI+PC9wYXRoPjwvc3ZnPg==" alt="সুন্নাহ স্টোর লোগো">
+                    <h1>সুন্নাহ স্টোর</h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="পণ্য খুঁজুন..." id="search-input">
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <div class="user-actions">
+                    <a href="#" id="login-btn">
+                        <i class="fas fa-user"></i>
+                        লগইন
+                    </a>
+                    <a href="#" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        কার্ট
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="main-menu">
+                    <li><a href="#" data-category="all">সব পণ্য</a></li>
+                    <li><a href="#" data-category="smaranika">স্মরণিকা</a></li>
+                    <li><a href="#" data-category="custom-gift">কাষ্টম গিফট</a></li>
+                    <li><a href="#" data-category="nikahnama">نিকাহনামা</a></li>
+                    <li><a href="#" data-category="table-light">কাস্টমাইজ টেবিল লাইট</a></li>
+                    <li><a href="#" data-category="home-decor">হোম ডেকোর</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Panel (Initially Hidden) -->
+    <div class="container">
+        <div class="admin-panel" id="admin-panel">
+            <h2 class="section-title">এডমিন প্যানেল - নতুন পণ্য যোগ করুন</h2>
+            <form id="admin-product-form" class="admin-form">
+                <div class="form-group">
+                    <label for="product-name">পণ্যের নাম</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">দাম</label>
+                    <input type="number" id="product-price" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">ক্যাটাগরি</label>
+                    <select id="product-category" required>
+                        <option value="smaranika">স্মরণিকা</option>
+                        <option value="custom-gift">কাষ্টম গিফট</option>
+                        <option value="nikahnama">نিকাহনামা</option>
+                        <option value="table-light">কাস্টমাইজ টেবিল লাইট</option>
+                        <option value="home-decor">হোম ডেকোর</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">ছবির URL</label>
+                    <input type="text" id="product-image" required>
+                </div>
+                <div class="form-group form-full-width">
+                    <label for="product-description">বিবরণ</label>
+                    <textarea id="product-description" required></textarea>
+                </div>
+                <div class="form-group form-full-width">
+                    <label for="product-features">ফিচার্স (প্রতি লাইনে একটি)</label>
+                    <textarea id="product-features"></textarea>
+                </div>
+                <div class="form-group form-full-width">
+                    <button type="submit" class="btn">পণ্য যোগ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slider Section -->
+    <section class="container">
+        <div class="slider">
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="ইসলামিক পণ্য">
+                <div class="slide-content">
+                    <h2>সুন্নাহ ভিত্তিক পণ্য</h2>
+                    <p>জীবনের প্রতিটি ক্ষেত্রে সুন্নাহ অনুসরণ করুন</p>
+                    <a href="#" class="btn" data-category="all">সমস্ত পণ্য দেখুন</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1611597617014-7a8e8e551c70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="কাস্টমাইজড গিফট">
+                <div class="slide-content">
+                    <h2>কাস্টমাইজড গিফট</h2>
+                    <p>আপনার প্রিয়জনকে বিশেষ উপহার দিন</p>
+                    <a href="#" class="btn" data-category="custom-gift">গিফট দেখুন</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1601740986592-36b1d374dfbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="হোম ডেকোর">
+                <div class="slide-content">
+                    <h2>হোম ডেকোর</h2>
+                    <p>ইসলামিক স্টাইলে আপনার বাড়ি সাজান</p>
+                    <a href="#" class="btn" data-category="home-decor">ডেকোর দেখুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container">
+        <h2 class="section-title" id="current-category">সব পণ্য</h2>
+        <div class="products" id="products-container">
+            <!-- Products will be loaded here dynamically -->
+        </div>
+        <div class="loader" id="products-loader"></div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="product-modal" id="product-modal">
+        <div class="product-modal-content">
+            <span class="product-modal-close" id="product-modal-close">&times;</span>
+            <div class="product-modal-body" id="product-modal-body">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>লগইন</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">ইমেইল</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">পাসওয়ার্ড</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">লগইন</button>
+                <div class="form-footer">
+                    <p>অ্যাকাউন্ট নেই? <a href="#" id="register-link">রেজিস্টার করুন</a></p>
+                    <p><a href="#">পاسওয়ার্ড ভুলে গেছেন?</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>রেজিস্টার</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-name">নাম</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">ইমেইল</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">পাসওয়ার্ড</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm-password">পাসওয়ার্ড নিশ্চিত করুন</label>
+                    <input type="password" id="reg-confirm-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">রেজিস্টার</button>
+                <div class="form-footer">
+                    <p>ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="#" id="login-link">লগইন করুন</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>আপনার কার্ট</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be added here dynamically -->
+                <p id="empty-cart-message">আপনার কার্টে কোনো পণ্য নেই</p>
+            </div>
+            <div class="cart-total">
+                <span>মোট:</span>
+                <span id="cart-total-price">৳ ০</span>
+            </div>
+            <button class="btn" style="width: 100%; margin-top: 15px;">চেকআউট</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>সুন্নাহ স্টোর</h3>
+                    <p>আমরা সুন্নাহ ভিত্তিক পণ্য সরবরাহ করি। আমাদের লক্ষ্য হল ইসলামিক জীবনযাপনকে সহজ করে তোলা।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>ক্যাটেগরিসমূহ</h3>
+                    <ul>
+                        <li><a href="#" data-category="smaranika">স্মরণিকা</a></li>
+                        <li><a href="#" data-category="custom-gift">কাষ্টম গিফট</a></li>
+                        <li><a href="#" data-category="nikahnama">نিকাহনামা</a></li>
+                        <li><a href="#" data-category="table-light">কাস্টমাইজ টেবিল লাইট</a></li>
+                        <li><a href="#" data-category="home-decor">হোম ডেকোর</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>দরকারী লিংক</h3>
+                    <ul>
+                        <li><a href="#">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#">প্রাইভেসি পলিসি</a></li>
+                        <li><a href="#">রিটার্ন পলিসি</a></li>
+                        <li><a href="#">শর্তাবলী</a></li>
+                        <li><a href="#">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>যোগাযোগ</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> ১২৩/ক, ইসলামী টাওয়ার, ঢাকা</li>
+                        <li><i class="fas fa-phone"></i> +৮৮০১৭১২৩৪৫৬৭</li>
+                        <li><i class="fas fa-envelope"></i> info@sunnahstore.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; ২০২৩ সুন্নাহ স্টোর - সকল права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script>
+        // Sample product data
+        let products = [
+            {
+                id: 1,
+                name: "কাস্টমাইজড স্মরণিকা",
+                price: "৳ ৩৫০",
+                priceValue: 350,
+                category: "smaranika",
+                image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "উচ্চমানের কাগজে তৈরি কাস্টমাইজড স্মরণিকা। আপনি চাইলে আপনার পছন্দের আয়াত বা হাদিস যোগ করতে পারেন।",
+                features: [
+                    "উচ্চমানের কাগজ",
+                    "কাস্টমাইজড ডিজাইন",
+                    "আয়াত/হাদিস যোগ করুন",
+                    "বিভিন্ন সাইজে পাওয়া যায়"
+                ]
+            },
+            {
+                id: 2,
+                name: "ইসলামিক গিফট বক্স",
+                price: "৳ ১২০০",
+                priceValue: 1200,
+                category: "custom-gift",
+                image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "বিশেষ উপলক্ষ্যের জন্য ইসলামিক থিমের গিফট বক্স। প্রিয়জনকে ইসলামিক উপহার দিন।",
+                features: [
+                    "উচ্চমানের উপকরণ",
+                    "কاس্টমাইজড ডিজাইন",
+                    "বিভিন্ন থিমে পাওয়া যায়",
+                    "বিশেষ উপলক্ষ্যের জন্য উপযুক্ত"
+                ]
+            },
+            {
+                id: 3,
+                name: "ডিজাইনার নিকাহনামা",
+                price: "৳ ৪৫০",
+                priceValue: 450,
+                category: "nikahnama",
+                image: "https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "সুন্দর ডিজাইনের নিকাহনামা যা আপনার বিশেষ দিনকে আরও স্মরণীয় করে তুলবে।",
+                features: [
+                    "সুন্দর ডিজাইন",
+                    "উচ্চমানের কাগজ",
+                    "কাস্টমাইজেশন সুবিধা",
+                    "স্থায়ী কালি ব্যবহার"
+                ]
+            },
+            {
+                id: 4,
+                name: "আয়াত ভিত্তিক ওয়াল ডেকোর",
+                price: "৳ ৯৯০",
+                priceValue: 990,
+                category: "home-decor",
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "আয়াত ভিত্তিক সুন্দর ওয়াল ডেকোর যা আপনার বাড়িকে ইসলামিক পরিবেশ দেবে।",
+                features: [
+                    "উচ্চমানের উপকরণ",
+                    "বিভিন্ন আয়াত সহ",
+                    "বিভিন্ন সাইজে পাওয়া যায়",
+                    "সহজে স্থাপনযোগ্য"
+                ]
+            },
+            {
+                id: 5,
+                name: "কাস্টমাইজড টেবিল লাইট",
+                price: "৳ ১৫০০",
+                priceValue: 1500,
+                category: "table-light",
+                image: "https://images.unsplash.com/photo-1586083702769-dfcfe577c5cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "আয়াত বা ইসলামিক ডিজাইন সহ কাস্টমাইजড টেবিল লাইট। আপনার ঘরকে আলোকিত করুন।",
+                features: [
+                    "এনার্জি সেভিং LED",
+                    "কাস্টমাইজড ডিজাইন",
+                    "উচ্চমানের উপকরণ",
+                    "নিরাপদ ব্যবহার"
+                ]
+            },
+            {
+                id: 6,
+                name: "ইসলামিক ক্যালিগ্রাফি পেইন্টিং",
+                price: "৳ ২০০০",
+                priceValue: 2000,
+                category: "home-decor",
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "হাতে আঁকা ইসলামিক ক্যালিগ্রাফি পেইন্টিং যা আপনার ঘরকে সুন্দর করে তুলবে।",
+                features: [
+                    "হাতে আঁকা",
+                    "উচ্চমানের রং ব্যবহার",
+                    "বিভিন্ন ডিজাইন",
+                    "ফ্রেম সহ প্রদান"
+                ]
+            }
+        ];
+
+        // User data
+        let users = [
+            { email: "admin@sunnahstore.com", password: "admin123", name: "এডমিন", isAdmin: true },
+            { email: "user@example.com", password: "user123", name: "সাধারণ ব্যবহারকারী", isAdmin: false }
+        ];
+
+        // Current user
+        let currentUser = null;
+        let cart = [];
+
+        // DOM Elements
+        const productsContainer = document.getElementById('products-container');
+        const productsLoader = document.getElementById('products-loader');
+        const currentCategoryElement = document.getElementById('current-category');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        const adminPanel = document.getElementById('admin-panel');
+        const notification = document.getElementById('notification');
+        const loginBtn = document.getElementById('login-btn');
+        const cartBtn = document.getElementById('cart-btn');
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSlider();
+            loadProducts('all');
+            setupEventListeners();
+            checkLoggedInUser();
+        });
+
+        // Initialize slider
+        function initializeSlider() {
+            $('.slider').slick({
+                dots: true,
+                infinite: true,
+                speed: 500,
+                fade: true,
+                cssEase: 'linear',
+                autoplay: true,
+                autoplaySpeed: 4000,
+                arrows: true
+            });
+        }
+
+        // Load products based on category
+        function loadProducts(category) {
+            productsLoader.style.display = 'block';
+            productsContainer.innerHTML = '';
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                let filteredProducts = products;
+                
+                if (category !== 'all') {
+                    filteredProducts = products.filter(product => product.category === category);
+                    
+                    // Update category title
+                    const categoryNames = {
+                        'smaranika': 'স্মরণিকা',
+                        'custom-gift': 'কাষ্টম গিফট',
+                        'nikahnama': 'نিকাহনামা',
+                        'table-light': 'কাস্টমাইজ টেবিল লাইট',
+                        'home-decor': 'হোম ডেকোর'
+                    };
+                    
+                    currentCategoryElement.textContent = categoryNames[category] || category;
+                } else {
+                    currentCategoryElement.textContent = 'সব পণ্য';
+                }
+                
+                displayProducts(filteredProducts);
+                productsLoader.style.display = 'none';
+            }, 500);
+        }
+
+        // Display products in the grid
+        function displayProducts(productsArray) {
+            productsContainer.innerHTML = '';
+            
+            if (productsArray.length === 0) {
+                productsContainer.innerHTML = '<p class="no-products">এই ক্যাটাগরিতে কোনো পণ্য পাওয়া যায়নি</p>';
+                return;
+            }
+            
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.id = product.id;
+                
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${product.price}</div>
+                        <button class="add-to-cart">কার্টে যোগ করুন</button>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+            
+            // Add event listeners to product cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('add-to-cart')) {
+                        const productId = parseInt(this.dataset.id);
+                        showProductDetails(productId);
+                    }
+                });
+            });
+            
+            // Add event listeners to add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.product-card');
+                    const productId = parseInt(productCard.dataset.id);
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Show product details in modal
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            const modalBody = document.getElementById('product-modal-body');
+            modalBody.innerHTML = `
+                <div class="product-modal-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-modal-details">
+                    <h2 class="product-modal-title">${product.name}</h2>
+                    <div class="product-modal-price">${product.price}</div>
+                    <div class="product-modal-description">
+                        <p>${product.description}</p>
+                    </div>
+                    <div class="product-modal-features">
+                        <h3>বৈশিষ্ট্যসমূহ:</h3>
+                        <ul>
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <button class="add-to-cart btn" style="margin-top: 20px;">কার্টে যোগ করুন</button>
+                </div>
+            `;
+            
+            // Add event listener to add-to-cart button in modal
+            modalBody.querySelector('.add-to-cart').addEventListener('click', function() {
+                addToCart(productId);
+                closeModal('product-modal');
+            });
+            
+            // Show modal
+            document.getElementById('product-modal').style.display = 'block';
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    priceValue: product.priceValue,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`"${product.name}" কার্টে যোগ করা হয়েছে!`);
+        }
+
+        // Update cart UI
+        function updateCart() {
+            const cartCount = document.querySelector('.cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItems.innerHTML = '<p id="empty-cart-message">আপনার কার্টে কোনো পণ্য নেই</p>';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                let itemsHTML = '';
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    total += item.priceValue * item.quantity;
+                    
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-item-info">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">${item.price} x ${item.quantity}</div>
+                            </div>
+                            <div class="remove-item" data-index="${index}">&times;</div>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = itemsHTML;
+                cartTotalPrice.textContent = `৳ ${total}`;
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        const removedItem = cart[index];
+                        cart.splice(index, 1);
+                        updateCart();
+                        showNotification(`"${removedItem.name}" কার্ট থেকে সরানো হয়েছে`);
+                    });
+                });
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Menu category clicks
+            document.querySelectorAll('.main-menu a').forEach(menuItem => {
+                menuItem.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    loadProducts(category);
+                });
+            });
+            
+            // Slider button clicks
+            document.querySelectorAll('.slide-content .btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    loadProducts(category);
+                });
+            });
+            
+            // Footer category clicks
+            document.querySelectorAll('.footer-column a[data-category]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    loadProducts(category);
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) || 
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.category.toLowerCase().includes(searchTerm)
+                );
+                
+                displaySearchResults(filteredProducts);
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Admin product form submission
+            document.getElementById('admin-product-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewProduct();
+            });
+            
+            // Login form submission
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+            
+            // Register form submission
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerUser();
+            });
+            
+            // Switch between login and register modals
+            document.getElementById('register-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('register-modal').style.display = 'block';
+            });
+            
+            document.getElementById('login-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('register-modal').style.display = 'none';
+                document.getElementById('login-modal').style.display = 'block';
+            });
+            
+            // Modal close buttons
+            document.querySelectorAll('.close, .product-modal-close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.style.display = 'none';
+                    } else {
+                        document.getElementById('product-modal').style.display = 'none';
+                    }
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // Login button click
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('login-modal').style.display = 'block';
+            });
+            
+            // Cart button click
+            cartBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('cart-modal').style.display = 'block';
+            });
+        }
+
+        // Display search results
+        function displaySearchResults(results) {
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">কোনো ফলাফল পাওয়া যায়নি</div>';
+                searchResults.style.display = 'block';
+                return;
+            }
+            
+            let resultsHTML = '';
+            
+            results.forEach(product => {
+                resultsHTML += `
+                    <div class="search-result-item" data-id="${product.id}">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div>
+                            <div>${product.name}</div>
+                            <div>${product.price}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            searchResults.innerHTML = resultsHTML;
+            searchResults.style.display = 'block';
+            
+            // Add event listeners to search results
+            document.querySelectorAll('.search-result-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    showProductDetails(productId);
+                    searchResults.style.display = 'none';
+                    searchInput.value = '';
+                });
+            });
+        }
+
+        // Add new product (admin functionality)
+        function addNewProduct() {
+            const name = document.getElementById('product-name').value;
+            const price = document.getElementById('product-price').value;
+            const category = document.getElementById('product-category').value;
+            const image = document.getElementById('product-image').value;
+            const description = document.getElementById('product-description').value;
+            const featuresText = document.getElementById('product-features').value;
+            
+            const features = featuresText.split('\n').filter(line => line.trim() !== '');
+            
+            const newProduct = {
+                id: products.length + 1,
+                name,
+                price: `৳ ${price}`,
+                priceValue: parseInt(price),
+                category,
+                image,
+                description,
+                features
+            };
+            
+            products.push(newProduct);
+            
+            // Reset form
+            document.getElementById('admin-product-form').reset();
+            
+            // Reload products
+            loadProducts('all');
+            
+            showNotification('নতুন পণ্য সফলভাবে যোগ করা হয়েছে!');
+        }
+
+        // Login user
+        function loginUser() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Update login button text
+                loginBtn.innerHTML = `<i class="fas fa-user"></i> ${user.name}`;
+                
+                // Show admin panel if admin
+                if (user.isAdmin) {
+                    adminPanel.style.display = 'block';
+                }
+                
+                closeModal('login-modal');
+                showNotification(`স্বাগতম, ${user.name}!`);
+            } else {
+                showNotification('ইমেইল বা পাসওয়ার্ড ভুল!');
+            }
+        }
+
+        // Register user
+        function registerUser() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                showNotification('পাসওয়ার্ড মেলে না!');
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.some(u => u.email === email)) {
+                showNotification('এই ইমেইল already ব্যবহার করা হয়েছে!');
+                return;
+            }
+            
+            // Add new user
+            const newUser = {
+                email,
+                password,
+                name,
+                isAdmin: false
+            };
+            
+            users.push(newUser);
+            
+            // Close register modal and open login modal
+            closeModal('register-modal');
+            document.getElementById('login-modal').style.display = 'block';
+            
+            showNotification('রেজিস্ট্রেশন সফল! এখন লগইন করুন।');
+        }
+
+        // Check if user is logged in
+        function checkLoggedInUser() {
+            const savedUser = localStorage.getItem('currentUser');
+            
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                
+                // Update login button text
+                loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.name}`;
+                
+                if (currentUser.isAdmin) {
+                    adminPanel.style.display = 'block';
+                }
+                
+                showNotification(`স্বাগতম, ${currentUser.name}!`);
+            }
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
